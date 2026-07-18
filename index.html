@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafeteria Aroma — Cafés Especiais & Experiências</title>
+    <!-- Google Fonts para Tipografia Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Variáveis de Design (CSS Variables) --- */
+        :root {
+            --primary: #4a2c11;       /* Café Intenso */
+            --primary-light: #6f4e37; /* Café com Leite */
+            --accent: #c69564;        /* Doce de Leite / Dourado */
+            --accent-hover: #b07e4d;
+            --bg-light: #fdfbf7;      /* Creme Suave */
+            --bg-card: #ffffff;
+            --text-dark: #2c2520;     /* Marrom quase preto */
+            --text-muted: #6e655f;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --shadow: 0 10px 30px rgba(74, 44, 17, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- Reset & Configurações Globais --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-margin-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-title);
+            font-size: 2.8em;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+            font-size: 1.1em;
+        }
+
+        /* --- Botões Customizados --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(198, 149, 100, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(198, 149, 100, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(74, 44, 17, 0.2);
+        }
+
+        /* --- Cabeçalho e Navegação Integrados --- */
+        nav {
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(74, 44, 17, 0.05);
+            transition: var(--transition);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Seção Hero Premium --- */
+        .hero {
+            background: linear-gradient(rgba(44, 37, 32, 0.65), rgba(44, 37, 32, 0.5)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600') center/cover no-repeat;
+            height: calc(100vh - 80px);
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: left;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h2 {
+            font-family: var(--font-title);
+            font-size: 3.8em;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* --- Filtros do Cardápio --- */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid rgba(74, 44, 17, 0.1);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* --- Grid do Cardápio --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            transition: var(--transition);
+            border: 1px solid rgba(74, 44, 17, 0.02);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(74, 44, 17, 0.08);
+        }
+
+        .menu-item img {
+            width: 140px;
+            height: 100%;
+            min-height: 170px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .menu-item-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .menu-item h3 {
+            font-family: var(--font-title);
+            color: var(--primary);
+            font-size: 1.35em;
+            margin-bottom: 8px;
+        }
+
+        .menu-item p {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .menu-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed rgba(74, 44, 17, 0.1);
+            padding-top: 12px;
+        }
+
+        .price {
+            font-size: 1.25em;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .badge {
+            background-color: rgba(198, 149, 100, 0.12);
+            color: var(--accent-hover);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- Seção Sobre Nós --- */
+        #about {
+            background-color: #f7f4ee;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-images img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            font-family: var(--font-title);
+            color: var(--primary);
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        /* --- Seção Contato & Formulário --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-sidebar {
+            background-color: var(--primary);
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-image: linear-gradient(rgba(74, 44, 17, 0.85), rgba(74, 44, 17, 0.95)), 
+                              url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600');
+            background-size: cover;
+        }
+
+        .contact-sidebar h3 {
+            font-family: var(--font-title);
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            margin-bottom: 30px;
+        }
+
+        .contact-item h4 {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .contact-item p {
+            font-size: 1.05em;
+            opacity: 0.9;
+        }
+
+        .contact-form-box {
+            padding: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid rgba(74, 44, 17, 0.15);
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 0.95em;
+            transition: var(--transition);
+            background-color: var(--bg-light);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(198, 149, 100, 0.15);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9em;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* --- Responsividade Ajustada --- */
+        @media (max-width: 992px) {
+            .about-content, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .contact-sidebar {
+                padding: 40px;
+            }
+            .hero h2 {
+                font-size: 2.8em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Em um projeto real, aqui entraria um menu hambúrguer */
+            }
+            section {
+                padding: 60px 0;
+            }
+            .section-title {
+                font-size: 2.2em;
+            }
+            .menu-item {
+                flex-direction: column;
+            }
+            .menu-item img {
+                width: 100%;
+                height: 200px;
+            }
+            .hero {
+                text-align: center;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação Superior -->
+    <nav>
+        <div class="container">
+            <a href="#home" class="logo">☕ Aroma</a>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#menu">Cardápio</a></li>
+                <li><a href="#about">Nossa História</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Onde o aroma encontra o aconchego.</h2>
+                <p>Grãos selecionados, torra artesanal e um ambiente preparado para inspirar o seu dia.</p>
+                <a href="#menu" class="btn">Conhecer Cardápio</a>
+                <a href="#contact" class="btn btn-outline">Reservar Mesa</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Cardápio Modificado (Layout Horizontal Clássico de Cafeterias) -->
+    <section id="menu">
+        <div class="container">
+            <h2 class="section-title">Nosso Cardápio</h2>
+            <p class="section-subtitle">Cada xícara conta uma história única através de notas sensoriais inesquecíveis.</p>
+            
+            <div class="menu-tabs">
+                <button class="tab-btn active">Todos</button>
+                <button class="tab-btn">Clássicos</button>
+                <button class="tab-btn">Gelados</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=400" alt="Espresso">
+                    <div class="menu-item-content">
+                        <div>
+                            <h3>Espresso</h3>
+                            <p>Café encorpado e intenso, o clássico extraído à perfeição.</p>
+                        </div>
+                        <div class="menu-meta">
+                            <span class="price">R$ 15,00</span>
+                            <span class="badge">Mais Pedido</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400" alt="Cappuccino">
+                    <div class="menu-item-content">
+                        <div>
+                            <h3>Cappuccino</h3>
+                            <p>Espresso com leite vaporizado artesanalmente e espuma cremosa.</p>
+                        </div>
+                        <div class="menu-meta">
+                            <span class="price">R$ 18,00</span>
+                            <span class="badge">Artesanal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1517668808822-9ebb02ae2a0e?w=400" alt="Café com Leite">
+                    <div class="menu-item-content">
+                        <div>
+                            <h3>Café com Leite</h3>
+                            <p>Equilíbrio suave do nosso blend da casa com leite integral vaporizado.</p>
+                        </div>
+                        <div class="menu-meta">
+                            <span class="price">R$ 16,50</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Mocha">
+                    <div class="menu-item-content">
+                        <div>
+                            <h3>Mocha</h3>
+                            <p>Doses equilibradas de espresso, calda de chocolate nobre e leite.</p>
+                        </div>
+                        <div class="menu-meta">
+                            <span class="price">R$ 18,00</span>
+                            <span class="badge">Doce</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 5 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400" alt="Americano">
+                    <div class="menu-item-content">
+                        <div>
+                            <h3>Americano</h3>
+                            <p>Espresso suavizado com água quente, ideal para acompanhar leituras.</p>
+                        </div>
+                        <div class="menu-meta">
+                            <span class="price">R$ 5,50</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 6 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1624517416822-2e0b1c0d5a82?w=400" alt="Cold Brew">
+                    <div class="menu-item-content">
+                        <div>
+                            <h3>Cold Brew</h3>
+                            <p>Café extraído a frio por 18 horas. Extremamente leve e refrescante.</p>
+                        </div>
+                        <div class="menu-meta">
+                            <span class="price">R$ 6,00</span>
+                            <span class="badge">Gelado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sobre Nós Melhorado -->
+    <section id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-images">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="Ambiente da cafeteria">
+                </div>
+                <div class="about-text">
+                    <h2 style="text-align: left; margin-bottom: 10px;" class="section-title">Nossa História</h2>
+                    <h3>Uma Tradição Cultivada com Amor Grão a Grão</h3>
+                    <p>Há mais de uma década, a Cafeteria Aroma nasceu de uma paixão simples: conectar pessoas através de cafés excepcionais de pequenos produtores nacionais.</p>
+                    <p>Nosso ambiente foi planejado milimetricamente para ser uma extensão da sua sala de estar. Seja para uma reunião de negócios rápida, focar nos estudos ou relaxar no fim de semana.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção de Contato Atualizada -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Fale Conosco</h2>
+            <p class="section-subtitle">Venha nos fazer uma visita ou envie suas dúvidas e sugestões diretamente.</p>
+            
+            <div class="contact-wrapper">
+                <!-- Informações -->
+                <div class="contact-sidebar">
+                    <h3>Visite Nosso Espaço</h3>
+                    
+                    <div class="contact-info-list">
+                        <div class="contact-item">
+                            <h4>📍 Endereço</h4>
+                            <p>Rua do Café, 123<br>Centro - São Paulo, SP</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>📞 Telefone</h4>
+                            <p>(11) 3456-7890</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>⏰ Horário de Funcionamento</h4>
+                            <p>Segunda a Sexta: 7h às 19h<br>Sábados e Domingos: 9h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário Moderno -->
+                <div class="contact-form-box">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Nome Completo</label>
+                            <input type="text" id="name" placeholder="Ex: Maria Silva" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" placeholder="Ex: maria@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Sua Mensagem</label>
+                            <textarea id="message" rows="4" placeholder="Como podemos ajudar você hoje?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Cafeteria Aroma. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
